@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,32 +6,32 @@
 <meta name="theme-color" content="#5b1830">
 <link rel="manifest" href="./manifest.json">
 <title>2027 · The Year I Choose Myself</title>
-
 <style>
 :root{--wine:#5b1830;--berry:#7b2945;--rose:#f3dfe5;--cream:#fffaf6;--ink:#35232a;--muted:#826e75;--gold:#c49a63;--line:#ead8dd}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#fff8f4,#f7e8ec);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--wine);color:white;padding:25px 18px 20px;border-bottom:5px solid var(--gold)}
+body{margin:0;background:linear-gradient(135deg,#fff8f4,#f7e8ec);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{background:var(--wine);color:white;padding:24px 18px 20px;border-bottom:5px solid var(--gold)}
 header small{letter-spacing:.16em;text-transform:uppercase;color:#f0cbd5}
-h1{font-family:Georgia,serif;font-size:29px;line-height:1.1;margin:7px 0}
-header p{margin:8px 0 0;color:#f8e9ed}
-nav{display:flex;gap:8px;overflow:auto;padding:11px;background:#fffaf6;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+h1{font:29px Georgia;margin:7px 0}
+header p{margin:8px 0;color:#f8e9ed}
+nav{display:flex;gap:8px;overflow:auto;padding:11px;background:var(--cream);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--wine);border-radius:22px;padding:9px 13px;font-weight:650}
 nav button.active{background:var(--wine);color:white}
 main{max-width:850px;margin:auto;padding:16px}
 section{display:none}
 section.active{display:block}
-.card{background:#fffdfb;border:1px solid var(--line);border-radius:17px;padding:16px;margin:0 0 14px;box-shadow:0 4px 14px #5b18300c}
-h2{font:bold 23px Georgia,serif;color:var(--wine);margin:0 0 12px}
+.card{background:#fffdfb;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #5b18300c}
+h2{font:bold 23px Georgia;color:var(--wine);margin:0 0 12px}
 h3{font-size:16px;color:var(--berry);margin:13px 0 7px}
-p.sub{color:var(--muted);margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
 .stat{background:var(--rose);border-radius:13px;padding:12px}
 .stat b{display:block;font:24px Georgia;color:var(--wine)}
 label{display:block;font-weight:600;margin:9px 0 5px}
 input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit}
-textarea{min-height:88px;resize:vertical}
-button.action{border:0;border-radius:10px;background:var(--wine);color:white;padding:10px 14px;font-weight:700;margin-top:9px}
+textarea{min-height:80px;resize:vertical}
+button.action{border:0;border-radius:10px;background:var(--wine);color:white;padding:10px 14px;font-weight:700;margin:8px 5px 3px 0}
+button.secondary{background:var(--rose);color:var(--wine)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
 .check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f2e7e9}
@@ -40,17 +39,28 @@ button.action{border:0;border-radius:10px;background:var(--wine);color:white;pad
 .check label{margin:0;font-weight:500}
 .mini{font-size:12px;color:var(--muted)}
 .tag{display:inline-block;background:#f6e8ec;color:var(--wine);padding:4px 8px;border-radius:20px;font-size:12px;margin:2px}
+.notice{background:#f6e8ec;padding:12px;border-radius:12px;margin:10px 0;color:var(--wine)}
+.bar{height:10px;background:#f0e2e5;border-radius:10px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--berry);border-radius:10px}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 @media(min-width:650px){main{padding:22px}header{padding-left:max(22px,calc((100vw - 810px)/2))}}
 </style>
 </head>
-
 <body>
 <header>
 <small>Your 2027 reset</small>
 <h1>The Year I Choose Myself</h1>
-<p>A year of becoming healthier, calmer, stronger and more confident. One day at a time.</p>
+<p>A year of becoming healthier, calmer, stronger and more confident.</p>
 </header>
+
+<div class="card" style="margin:12px;position:relative;z-index:2">
+<label for="entryDate">My journal date</label>
+<div class="row">
+<input type="date" id="entryDate">
+<button class="action" onclick="goToday()">Today</button>
+</div>
+<p class="mini" id="dateStatus">Changes save automatically.</p>
+</div>
 
 <nav id="nav">
 <button class="active" data-tab="home">Home</button>
@@ -62,37 +72,31 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 <button data-tab="money">Money</button>
 <button data-tab="wellbeing">Wellbeing</button>
 <button data-tab="nvq">NVQ</button>
+<button data-tab="progress">Progress & patterns</button>
 </nav>
 
 <main>
 <section id="home" class="active">
 <div class="card">
-<h2>Welcome to your year</h2>
-<p class="sub">You don't need to change everything overnight. Small promises kept to yourself add up.</p>
+<h2>Welcome to your year ❤️</h2>
+<p class="sub">Small promises kept to yourself add up.</p>
 <div class="grid">
-<div class="stat"><b id="daysLeft">365</b><span>days to make count</span></div>
-<div class="stat"><b id="habitCount">0</b><span>habits ticked today</span></div>
-<div class="stat"><b id="stepCount">0</b><span>steps logged today</span></div>
+<div class="stat"><b id="daysLeft">365</b>days remaining in 2027</div>
+<div class="stat"><b id="habitCount">0</b>habits ticked today</div>
+<div class="stat"><b id="stepCount">0</b>steps logged today</div>
 </div>
 </div>
-
 <div class="card">
 <h2>My 2027 vision</h2>
-<div class="tag">Healthy eating</div>
-<div class="tag">Confidence</div>
-<div class="tag">Financial freedom</div>
-<div class="tag">Happiness</div>
-<div class="tag">Holiday & camping</div>
-<div class="tag">A home of my own</div>
+<div class="tag">Healthy eating</div><div class="tag">Confidence</div>
+<div class="tag">Financial freedom</div><div class="tag">Happiness</div>
+<div class="tag">Holiday & camping</div><div class="tag">A home of my own</div>
 <div class="tag">Career growth</div>
-<div class="tag">Learning to enjoy my own company</div>
-<h3>My reason why</h3>
+<label>My reason why</label>
 <textarea data-save="visionWhy" placeholder="I am choosing myself because..."></textarea>
 </div>
-
 <div class="card">
 <h2>Today's focus</h2>
-<p class="sub" id="todayDate"></p>
 <textarea data-save="todayFocus" placeholder="The most important thing I want to do today..."></textarea>
 <button class="action" onclick="showTab('daily')">Write in my journal</button>
 </div>
@@ -101,27 +105,19 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 <section id="goals">
 <div class="card">
 <h2>My big goals for 2027</h2>
-<p class="sub">Your goals are a direction, not a reason to be hard on yourself.</p>
 <div id="goalChecks"></div>
 </div>
-
 <div class="card">
 <h2>Quarterly goals</h2>
-<label>Choose a quarter</label>
-<select id="quarter" data-save="quarter">
-<option>Quarter 1 · Jan–Mar</option>
-<option>Quarter 2 · Apr–Jun</option>
-<option>Quarter 3 · Jul–Sep</option>
-<option>Quarter 4 · Oct–Dec</option>
+<label>Quarter</label>
+<select data-save="quarter">
+<option>Quarter 1 · Jan–Mar</option><option>Quarter 2 · Apr–Jun</option>
+<option>Quarter 3 · Jul–Sep</option><option>Quarter 4 · Oct–Dec</option>
 </select>
-<label>My main focus</label>
-<textarea data-save="qFocus" placeholder="What matters most this quarter?"></textarea>
-<label>Three goals</label>
-<textarea data-save="qGoals" placeholder="1.&#10;2.&#10;3."></textarea>
-<label>What will help me succeed?</label>
-<textarea data-save="qSteps"></textarea>
+<label>My main focus</label><textarea data-save="qFocus"></textarea>
+<label>Three goals</label><textarea data-save="qGoals" placeholder="1.&#10;2.&#10;3."></textarea>
+<label>What will help me succeed?</label><textarea data-save="qSteps"></textarea>
 </div>
-
 <div class="card">
 <h2>Monthly plan</h2>
 <label>Month</label>
@@ -131,304 +127,366 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 <option>July</option><option>August</option><option>September</option>
 <option>October</option><option>November</option><option>December</option>
 </select>
-<label>Top priorities</label>
-<textarea data-save="monthPriorities"></textarea>
-<label>Something to look forward to</label>
-<input data-save="monthFun" placeholder="A day out, holiday, camping...">
+<label>Top priorities</label><textarea data-save="monthPriorities"></textarea>
+<label>Something to look forward to</label><input data-save="monthFun">
 </div>
 </section>
 
 <section id="daily">
 <div class="card">
 <h2>Daily journal</h2>
-<p class="sub">A few honest lines are enough. Entries are saved on this device.</p>
-<label>Date</label>
-<input type="date" id="journalDate">
-<label>How am I feeling today?</label>
-<input data-save="feel" placeholder="A word or two...">
-<label>What am I grateful for?</label>
-<textarea data-save="grateful"></textarea>
-<label>What is on my mind?</label>
-<textarea data-save="mind"></textarea>
-<label>How did I choose myself today?</label>
-<textarea data-save="choose"></textarea>
-<label>One thing I learned</label>
-<textarea data-save="learned"></textarea>
-<label>Tomorrow I will...</label>
-<textarea data-save="tomorrow"></textarea>
-<button class="action" onclick="saveJournal()">Save today's entry</button>
-<p class="mini" id="journalSaved"></p>
+<label>How am I feeling?</label><input data-save="feel">
+<label>What am I grateful for?</label><textarea data-save="grateful"></textarea>
+<label>What is on my mind?</label><textarea data-save="mind"></textarea>
+<label>How did I choose myself today?</label><textarea data-save="choose"></textarea>
+<label>One thing I learned</label><textarea data-save="learned"></textarea>
+<label>Tomorrow I will...</label><textarea data-save="tomorrow"></textarea>
 </div>
-
 <div class="card">
 <h2>Weekly reflection</h2>
-<label>What went well?</label>
-<textarea data-save="weekGood"></textarea>
-<label>What felt difficult?</label>
-<textarea data-save="weekHard"></textarea>
-<label>What do I want to do differently next week?</label>
-<textarea data-save="weekNext"></textarea>
+<label>What went well?</label><textarea data-save="weekGood"></textarea>
+<label>What felt difficult?</label><textarea data-save="weekHard"></textarea>
+<label>What do I want to do differently?</label><textarea data-save="weekNext"></textarea>
 </div>
 </section>
 
 <section id="habits">
 <div class="card">
 <h2>Daily habits</h2>
-<p class="sub">Tick what you complete. Progress is saved automatically.</p>
+<p class="sub">Tick off what you complete.</p>
 <div id="habitChecks"></div>
-<label>Water bottles (goal: 3)</label>
-<div class="row">
-<input type="number" min="0" max="20" data-save="water" placeholder="0">
-<span class="mini">bottles</span>
-</div>
-<label>Steps today</label>
-<input type="number" min="0" step="100" data-save="steps" placeholder="e.g. 6500">
+<label>Water bottles</label><input type="number" min="0" data-save="water">
+<label>Steps today</label><input type="number" min="0" step="100" data-save="steps">
 </div>
 </section>
 
 <section id="clean">
 <div class="card">
 <h2>Weekly cleaning list</h2>
-<p class="sub">Spread the jobs across four days off. Skip work days and move jobs if needed.</p>
+<p class="sub">Spread jobs across four days off. Move them around when needed.</p>
 <div id="cleanChecks"></div>
-<label>Extra jobs this week</label>
-<textarea data-save="cleanExtra" placeholder="Anything else that needs doing..."></textarea>
+<label>Extra jobs this week</label><textarea data-save="cleanExtra"></textarea>
 </div>
 </section>
 
 <section id="fitness">
 <div class="card">
 <h2>Fitness & movement</h2>
-<p class="sub">Aim for consistency, not perfection. On workdays, your step goal is 10,000. On days off, aim for a walk and gym session when practical.</p>
-<label>Today's steps</label>
-<input type="number" data-save="fitSteps" placeholder="Steps">
+<label>Today's steps</label><input type="number" data-save="fitSteps">
 <label>Workout</label>
 <select data-save="workout">
-<option value="">Choose...</option>
-<option>Rest day</option>
-<option>Walk</option>
-<option>Gym · full body</option>
-<option>Home weights</option>
-<option>Walking machine</option>
-<option>Walk + gym</option>
+<option value="">Choose...</option><option>Rest day</option><option>Walk</option>
+<option>Gym · full body</option><option>Home weights</option>
+<option>Walking machine</option><option>Walk + gym</option>
 </select>
-<label>Minutes active</label>
-<input type="number" data-save="activeMinutes" placeholder="Minutes">
-<label>What did I do?</label>
-<textarea data-save="workoutNotes" placeholder="Exercises, weights, distance or how it felt..."></textarea>
-<label>How did my body feel?</label>
-<input data-save="bodyFeel" placeholder="Energy, strength, mood...">
-</div>
-
+<label>Minutes active</label><input type="number" data-save="activeMinutes">
+<label>What did I do?</label><textarea data-save="workoutNotes"></textarea>
+<label>How did my body feel?</label><input data-save="bodyFeel">
 <div class="card">
 <h2>Healthy eating check-in</h2>
-<label>Did I include protein with meals?</label>
-<select data-save="protein">
-<option value="">Choose...</option>
-<option>Yes</option><option>Mostly</option><option>Not today</option>
-</select>
-<label>Fruit and vegetables</label>
-<input data-save="fruitVeg" placeholder="What did I eat?">
-<label>One healthy choice I made</label>
-<textarea data-save="foodWin"></textarea>
-<label>Weight (optional)</label>
-<input data-save="weight" placeholder="Your weigh-in">
-<p class="mini">You can track progress without weighing every day. Focus on strength, energy and habits too.</p>
+<label>Protein with meals?</label>
+<select data-save="protein"><option value="">Choose...</option><option>Yes</option><option>Mostly</option><option>Not today</option></select>
+<label>Fruit and vegetables</label><input data-save="fruitVeg">
+<label>One healthy choice</label><textarea data-save="foodWin"></textarea>
+<label>Weight (optional)</label><input type="number" step="0.1" data-save="weight">
+</div>
 </div>
 </section>
 
 <section id="money">
 <div class="card">
 <h2>Debt & money goals</h2>
-<p class="sub">A place to keep track of your progress, without judgement.</p>
-<label>Total debt balance (£)</label>
-<input type="number" step="0.01" data-save="debt" placeholder="Current balance">
-<label>Paid off this month (£)</label>
-<input type="number" step="0.01" data-save="paid" placeholder="0.00">
-<label>Savings balance (£)</label>
-<input type="number" step="0.01" data-save="savings" placeholder="0.00">
-<label>My money focus this month</label>
-<textarea data-save="moneyFocus" placeholder="Budget, repayments, avoid impulse spending..."></textarea>
-<label>Small money win</label>
-<input data-save="moneyWin" placeholder="What did I do well?">
+<label>Total debt balance (£)</label><input type="number" step=".01" data-save="debt">
+<label>Paid off this month (£)</label><input type="number" step=".01" data-save="paid">
+<label>Savings balance (£)</label><input type="number" step=".01" data-save="savings">
+<label>My money focus</label><textarea data-save="moneyFocus"></textarea>
+<label>Small money win</label><input data-save="moneyWin">
 </div>
 </section>
 
 <section id="wellbeing">
 <div class="card">
 <h2>Anxiety & confidence</h2>
-<p class="sub">Notice your feelings without judging them. You can have a difficult day and still be making progress.</p>
 <label>Anxiety today (0 = calm, 10 = very high)</label>
-<input type="range" min="0" max="10" value="5" data-save="anxiety" oninput="document.getElementById('anxietyVal').textContent=this.value">
+<input type="range" min="0" max="10" value="5" data-save="anxiety">
 <b id="anxietyVal">5</b>/10
 <label>Confidence today (0–10)</label>
-<input type="range" min="0" max="10" value="5" data-save="confidence" oninput="document.getElementById('confidenceVal').textContent=this.value">
+<input type="range" min="0" max="10" value="5" data-save="confidence">
 <b id="confidenceVal">5</b>/10
-<label>What triggered me?</label>
-<textarea data-save="trigger"></textarea>
-<label>What is within my control?</label>
-<textarea data-save="control"></textarea>
-<label>What would I say to a friend feeling this way?</label>
-<textarea data-save="kindness"></textarea>
-<label>Something I did that took courage</label>
-<textarea data-save="brave"></textarea>
+<label>What triggered me?</label><textarea data-save="trigger"></textarea>
+<label>What is within my control?</label><textarea data-save="control"></textarea>
+<label>What would I say to a friend?</label><textarea data-save="kindness"></textarea>
+<label>Something I did that took courage</label><textarea data-save="brave"></textarea>
 </div>
 </section>
 
 <section id="nvq">
 <div class="card">
 <h2>My NVQ progress</h2>
-<p class="sub">Keep track of your Lead Adult Care Worker qualification.</p>
-<label>Unit / topic</label>
-<input data-save="nvqUnit" placeholder="e.g. Safeguarding, health and safety...">
-<label>What do I need to complete?</label>
-<textarea data-save="nvqTask"></textarea>
-<label>Evidence / examples from work</label>
-<textarea data-save="nvqEvidence"></textarea>
-<label>Next action</label>
-<input data-save="nvqNext" placeholder="What will I do next?">
+<label>Unit / topic</label><input data-save="nvqUnit">
+<label>What do I need to complete?</label><textarea data-save="nvqTask"></textarea>
+<label>Evidence / examples from work</label><textarea data-save="nvqEvidence"></textarea>
+<label>Next action</label><input data-save="nvqNext">
 <label>Progress</label>
 <select data-save="nvqProgress">
-<option>Not started</option>
-<option>In progress</option>
-<option>Waiting for feedback</option>
-<option>Completed</option>
+<option>Not started</option><option>In progress</option>
+<option>Waiting for feedback</option><option>Completed</option>
 </select>
+</div>
+</section>
+
+<section id="progress">
+<div class="card">
+<h2>Progress & patterns ❤️</h2>
+<p class="sub">Your records build up here as you fill in your journal.</p>
+<div class="grid">
+<div class="stat"><b id="recordDays">0</b>days recorded</div>
+<div class="stat"><b id="averageSteps">0</b>average steps</div>
+<div class="stat"><b id="workoutDays">0</b>workout days</div>
+<div class="stat"><b id="averageMood">—</b>average confidence</div>
+</div>
+</div>
+<div class="card">
+<h2>Weight history</h2>
+<div id="weightHistory" class="mini">No weigh-ins recorded yet.</div>
+</div>
+<div class="card">
+<h2>Daily steps history</h2>
+<div id="stepsHistory" class="mini">No steps recorded yet.</div>
+</div>
+<div class="card">
+<h2>Your recorded dates</h2>
+<div id="dateHistory" class="mini">Your saved days will appear here.</div>
+</div>
+<div class="card">
+<h2>Backup your journal</h2>
+<p class="sub">Download a copy of all your saved journal entries. Keep it somewhere safe.</p>
+<button class="action" onclick="backup()">Download backup</button>
+<label>Restore a previous backup</label>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button class="action secondary" onclick="restore()">Restore backup</button>
+<p class="mini" id="backupStatus"></p>
 </div>
 </section>
 </main>
 
-<footer>2027 · The Year I Choose Myself · Your progress is saved in this browser on this device.</footer>
+<footer>2027 · The Year I Choose Myself · Saved on this device.</footer>
 
 <script>
 const defaults={
 goals:[
-"Pay down my debt",
-"Eat healthily and build a sustainable routine",
-"Learn more and keep growing",
-"Manage my anxiety and build confidence",
-"Finish my NVQ",
-"Work towards a manager's role",
+"Pay down my debt","Eat healthily and build a sustainable routine",
+"Learn more and keep growing","Manage my anxiety and build confidence",
+"Finish my NVQ","Work towards a manager's role",
 "Save towards my land and a static caravan",
 "Build strength, fitness and consistency",
 "Work towards my 10-stone goal in a healthy way",
 "Enjoy my own company and make happy memories"
 ],
 habits:[
-"Journal at night",
-"Read 10 pages of non-fiction",
-"Skincare morning and evening",
-"No alcohol",
-"Eat balanced, protein-focused meals",
-"Drink 3 bottles of water",
-"Move my body today",
-"Do one thing for my confidence"
+"Journal at night","Read 10 pages of non-fiction",
+"Skincare morning and evening","No alcohol",
+"Eat balanced, protein-focused meals","Drink 3 bottles of water",
+"Move my body today","Do one thing for my confidence"
 ],
 clean:[
 "Day off 1: Main home — kitchen surfaces, bathroom and tidy",
 "Day off 2: Main home — hoover, dust and floors",
 "Day off 3: My caravan — make bed, tidy and hoover",
 "Day off 4: Dad's caravan — make bed, tidy and hoover",
-"Change bedding",
-"Laundry and put clothes away",
-"Empty bins and reset rooms",
-"Plan meals and shopping"
+"Change bedding","Laundry and put clothes away",
+"Empty bins and reset rooms","Plan meals and shopping"
 ]
 };
 
-function get(k){return localStorage.getItem("planner_"+k)||""}
-function set(k,v){localStorage.setItem("planner_"+k,v)}
+const prefix="planner_";
+let activeDate=localDate();
 
-function dateKey(){
+function localDate(){
 const d=new Date();
 return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
+function dayKey(date,key){return prefix+"day_"+date+"_"+key}
+function get(key){return localStorage.getItem(prefix+key)||""}
+function set(key,value){localStorage.setItem(prefix+key,value)}
+function getDay(date,key){return localStorage.getItem(dayKey(date,key))||""}
+function setDay(date,key,value){localStorage.setItem(dayKey(date,key),value)}
 
-function drawChecks(id,items,prefix){
+function allDates(){
+const dates=new Set();
+const start=prefix+"day_";
+for(let i=0;i<localStorage.length;i++){
+const k=localStorage.key(i);
+if(k&&k.startsWith(start)){
+const d=k.slice(start.length, start.length+10);
+if(/^\d{4}-\d{2}-\d{2}$/.test(d))dates.add(d);
+}
+}
+return [...dates].sort().reverse();
+}
+
+function drawChecks(id,items,type){
 document.getElementById(id).innerHTML=items.map((t,i)=>
-`<div class="check">
-<input type="checkbox" id="${prefix}${i}" ${get(prefix+i)==="1"?"checked":""}
-onchange="set('${prefix+i}',this.checked?'1':'0');updateStats()">
-<label for="${prefix}${i}">${t}</label>
-</div>`).join("");
+`<div class="check"><input type="checkbox" data-check="${type+i}" id="${type+i}">
+<label for="${type+i}">${t}</label></div>`).join("");
+}
+
+function loadDate(){
+document.querySelectorAll("[data-save]").forEach(el=>{
+const k=el.dataset.save;
+el.value=getDay(activeDate,k);
+});
+document.querySelectorAll("[data-check]").forEach(el=>{
+el.checked=getDay(activeDate,el.dataset.check)==="1";
+});
+document.getElementById("entryDate").value=activeDate;
+document.getElementById("dateStatus").textContent=
+"Viewing "+new Date(activeDate+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+". Changes save automatically.";
+updateStats();
+updateProgress();
+}
+
+function saveCurrent(){
+document.querySelectorAll("[data-save]").forEach(el=>{
+setDay(activeDate,el.dataset.save,el.value);
+});
+document.querySelectorAll("[data-check]").forEach(el=>{
+setDay(activeDate,el.dataset.check,el.checked?"1":"0");
+});
+updateStats();
+updateProgress();
 }
 
 function updateStats(){
-let n=defaults.habits.filter((_,i)=>get("habit"+i)==="1").length;
-document.getElementById("habitCount").textContent=n;
-document.getElementById("stepCount").textContent=get("steps")||"0";
+const count=defaults.habits.filter((_,i)=>getDay(activeDate,"habit"+i)==="1").length;
+document.getElementById("habitCount").textContent=count;
+document.getElementById("stepCount").textContent=getDay(activeDate,"steps")||getDay(activeDate,"fitSteps")||"0";
+document.getElementById("anxietyVal").textContent=getDay(activeDate,"anxiety")||"5";
+document.getElementById("confidenceVal").textContent=getDay(activeDate,"confidence")||"5";
 }
 
 function showTab(id){
 document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===id));
 document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+if(id==="progress")updateProgress();
 window.scrollTo(0,0);
 }
 
-document.querySelectorAll("nav button").forEach(b=>
-b.addEventListener("click",()=>showTab(b.dataset.tab))
-);
-
-document.querySelectorAll("[data-save]").forEach(el=>{
-let k=el.dataset.save;
-let saved=get(k);
-if(saved!=="")el.value=saved;
-el.addEventListener("input",()=>{
-set(k,el.value);
-updateStats();
-});
-});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
 drawChecks("goalChecks",defaults.goals,"goal");
 drawChecks("habitChecks",defaults.habits,"habit");
 drawChecks("cleanChecks",defaults.clean,"clean");
 
-document.getElementById("todayDate").textContent=
-new Date().toLocaleDateString(undefined,{
-weekday:"long",day:"numeric",month:"long",year:"numeric"
+document.querySelectorAll("[data-save]").forEach(el=>{
+el.addEventListener("input",()=>{setDay(activeDate,el.dataset.save,el.value);updateStats();updateProgress();});
+el.addEventListener("change",()=>{setDay(activeDate,el.dataset.save,el.value);updateStats();updateProgress();});
+});
+document.querySelectorAll("[data-check]").forEach(el=>{
+el.addEventListener("change",()=>{setDay(activeDate,el.dataset.check,el.checked?"1":"0");updateStats();updateProgress();});
 });
 
-document.getElementById("journalDate").value=dateKey();
+document.getElementById("entryDate").addEventListener("change",e=>{
+activeDate=e.target.value||localDate();
+loadDate();
+});
 
-document.getElementById("daysLeft").textContent=
-Math.max(0,Math.ceil((new Date("2028-01-01")-new Date())/86400000));
+function goToday(){activeDate=localDate();loadDate();}
 
-function saveJournal(){
-let d=document.getElementById("journalDate").value||dateKey();
-let fields=["feel","grateful","mind","choose","learned","tomorrow"];
-let obj={};
-fields.forEach(k=>obj[k]=get(k));
-set("journal_"+d,JSON.stringify(obj));
-document.getElementById("journalSaved").textContent="Saved on this device for "+d+".";
+function migrateOldEntries(){
+const today=localDate();
+const keys=["visionWhy","todayFocus","feel","grateful","mind","choose","learned","tomorrow",
+"weekGood","weekHard","weekNext","water","steps","cleanExtra","fitSteps","workout",
+"activeMinutes","workoutNotes","bodyFeel","protein","fruitVeg","foodWin","weight",
+"debt","paid","savings","moneyFocus","moneyWin","anxiety","confidence","trigger",
+"control","kindness","brave","nvqUnit","nvqTask","nvqEvidence","nvqNext","nvqProgress",
+"quarter","qFocus","qGoals","qSteps","month","monthPriorities","monthFun"];
+keys.forEach(k=>{
+const old=prefix+k;
+if(localStorage.getItem(old)!==null&&localStorage.getItem(dayKey(today,k))===null){
+setDay(today,k,localStorage.getItem(old));
+}
+});
+["goal","habit","clean"].forEach(type=>{
+const length=defaults[type==="goal"?"goals":type==="habit"?"habits":"clean"].length;
+for(let i=0;i<length;i++){
+const old=prefix+type+i;
+if(localStorage.getItem(old)!==null&&localStorage.getItem(dayKey(today,type+i))===null){
+setDay(today,type+i,localStorage.getItem(old));
+}
+}
+});
 }
 
-updateStats();
-let installPrompt;
-
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  installPrompt = event;
-
-  const btn = document.createElement("button");
-  btn.className = "action";
-  btn.textContent = "Install My 2027 Journal";
-  btn.style.position = "fixed";
-  btn.style.bottom = "15px";
-  btn.style.right = "15px";
-  btn.style.zIndex = "999";
-  document.body.appendChild(btn);
-
-  btn.onclick = async () => {
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt = null;
-    btn.remove();
-  };
+function updateProgress(){
+const dates=allDates();
+let steps=[],weights=[],confidence=[],workouts=0;
+dates.forEach(d=>{
+const s=Number(getDay(d,"steps")||getDay(d,"fitSteps"));
+if(s>0)steps.push({date:d,value:s});
+const w=Number(getDay(d,"weight"));
+if(w>0)weights.push({date:d,value:w});
+const c=getDay(d,"confidence");
+if(c!=="")confidence.push(Number(c));
+if(getDay(d,"workout")&&getDay(d,"workout")!=="Rest day")workouts++;
 });
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+document.getElementById("recordDays").textContent=dates.length;
+document.getElementById("averageSteps").textContent=avg(steps.map(x=>x.value)).toLocaleString();
+document.getElementById("workoutDays").textContent=workouts;
+document.getElementById("averageMood").textContent=confidence.length?avg(confidence):"—";
+document.getElementById("weightHistory").innerHTML=weights.length?
+weights.map(x=>`<div>${x.date}: <b>${x.value}</b></div>`).join(""):"No weigh-ins recorded yet.";
+document.getElementById("stepsHistory").innerHTML=steps.length?
+steps.map(x=>`<div>${x.date}: <b>${x.value.toLocaleString()}</b> steps</div>`).join(""):"No steps recorded yet.";
+document.getElementById("dateHistory").innerHTML=dates.length?
+dates.map(d=>`<button class="action secondary" onclick="openDate('${d}')">${d}</button>`).join(" "):"Your saved days will appear here.";
+}
+function openDate(d){activeDate=d;loadDate();showTab("home");}
+
+function backup(){
+const data={app:"The Year I Choose Myself",version:2,exported:new Date().toISOString(),entries:{}};
+allDates().forEach(d=>{
+data.entries[d]={};
+const start=prefix+"day_"+d+"_";
+for(let i=0;i<localStorage.length;i++){
+const k=localStorage.key(i);
+if(k&&k.startsWith(start))data.entries[d][k.slice(start.length)]=localStorage.getItem(k);
+}
+});
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="2027-life-journal-backup.json";a.click();
+URL.revokeObjectURL(url);
+document.getElementById("backupStatus").textContent="Your backup has been prepared.";
+}
+
+function restore(){
+const file=document.getElementById("restoreFile").files[0];
+if(!file){alert("Choose a backup file first.");return;}
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const data=JSON.parse(reader.result);
+if(!data.entries)throw new Error("Invalid backup");
+Object.entries(data.entries).forEach(([date,entries])=>{
+Object.entries(entries).forEach(([key,value])=>setDay(date,key,value));
+});
+loadDate();
+document.getElementById("backupStatus").textContent="Backup restored successfully.";
+}catch(e){alert("That backup could not be read.");}
+};
+reader.readAsText(file);
+}
+
+migrateOldEntries();
+document.getElementById("daysLeft").textContent=
+Math.max(0,Math.ceil((new Date("2028-01-01")-new Date())/86400000));
+loadDate();
+
 if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./sw.js").catch(err=>console.log(err));
-});
+window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
 </script>
 </body>
