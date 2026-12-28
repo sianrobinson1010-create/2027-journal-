@@ -1,3 +1,4 @@
+
 {
   "name": "My 2027 Journal",
   "short_name": "My Journal",
@@ -8,12 +9,12 @@
   "theme_color": "#5b1830",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./icon-192(1).png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icon-512(1).png",
       "sizes": "512x512",
       "type": "image/png"
     }
