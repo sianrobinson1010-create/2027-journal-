@@ -403,7 +403,28 @@ document.getElementById("journalSaved").textContent="Saved on this device for "+
 }
 
 updateStats();
+let installPrompt;
 
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+
+  const btn = document.createElement("button");
+  btn.className = "action";
+  btn.textContent = "Install My 2027 Journal";
+  btn.style.position = "fixed";
+  btn.style.bottom = "15px";
+  btn.style.right = "15px";
+  btn.style.zIndex = "999";
+  document.body.appendChild(btn);
+
+  btn.onclick = async () => {
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    btn.remove();
+  };
+});
 if("serviceWorker" in navigator){
 window.addEventListener("load",()=>{
 navigator.serviceWorker.register("./sw.js").catch(err=>console.log(err));
